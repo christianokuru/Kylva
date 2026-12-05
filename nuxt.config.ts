@@ -14,7 +14,65 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
 
     "@nuxtjs/seo",
+    "@vite-pwa/nuxt",
   ],
+
+  // PWA: installable app + offline caching of the app shell and images
+  pwa: {
+    registerType: "autoUpdate",
+    manifest: {
+      name: "Kylva E-commerce Studio",
+      short_name: "Kylva",
+      description:
+        "Custom online stores for fashion and beauty brands, with no monthly platform fees.",
+      start_url: "/",
+      scope: "/",
+      display: "standalone",
+      background_color: "#F5F2EC",
+      theme_color: "#D4AF37",
+      icons: [
+        { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+        {
+          src: "/icons/icon-maskable-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable",
+        },
+      ],
+    },
+    workbox: {
+      // Pages are server-rendered, so always fetch them fresh
+      navigateFallback: null,
+      // Precache only styles and fonts; scripts are cached as pages use them
+      // (saves visitors' mobile data on the first visit)
+      globPatterns: ["**/*.{css,woff2}"],
+      runtimeCaching: [
+        {
+          urlPattern: ({ url }) => url.pathname.startsWith("/_nuxt/"),
+          handler: "CacheFirst",
+          options: {
+            cacheName: "app-scripts",
+            expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+          },
+        },
+        {
+          urlPattern: ({ request }) => request.destination === "image",
+          handler: "CacheFirst",
+          options: {
+            cacheName: "images",
+            expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30 },
+          },
+        },
+        {
+          urlPattern: ({ request }) => request.mode === "navigate",
+          handler: "NetworkFirst",
+          options: { cacheName: "pages", networkTimeoutSeconds: 4 },
+        },
+      ],
+    },
+    client: { installPrompt: false },
+  },
   css: ["./app/assets/css/main.css"],
   vite: {
     plugins: [tailwindcss()],
@@ -45,8 +103,9 @@ export default defineNuxtConfig({
         lang: "en",
       },
       link: [
-        { rel: "icon", type: "image/svg+xml", href: "/logo.svg" },
-        { rel: "apple-touch-icon", href: "/logo.svg" },
+        { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+        { rel: "icon", type: "image/png", href: "/icons/favicon-48.png" },
+        { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         {
           rel: "preconnect",
@@ -57,6 +116,8 @@ export default defineNuxtConfig({
       meta: [
         { name: "theme-color", content: "#D4AF37" },
         { name: "msapplication-TileColor", content: "#D4AF37" },
+        { name: "apple-mobile-web-app-title", content: "Kylva" },
+        { name: "mobile-web-app-capable", content: "yes" },
       ],
     },
   },
@@ -92,8 +153,6 @@ export default defineNuxtConfig({
     meta: {
       description:
         "Custom online stores for fashion and beauty brands. Fast, mobile-first, built from scratch and fully yours, with no monthly platform fees.",
-      keywords:
-        "custom online store, shopify alternative, fashion e-commerce agency, beauty brand website, haute couture digital, cosmetics e-commerce, luxury brand design, fashion website development, beauty platform, luxury digital agency, premium web design",
       author: "Kylva",
       ogImage: "https://kylva.com/og-image.png",
       twitterCard: "summary_large_image",

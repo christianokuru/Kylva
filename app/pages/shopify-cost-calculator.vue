@@ -5,9 +5,33 @@ import { toast } from "vue-sonner";
 definePageMeta({ lightNav: true });
 
 const siteUrl = "https://kylva.com";
-const title = "Shopify Cost Calculator: Shopify vs a Custom Store";
+const title = "Shopify Fees Calculator: Plan, Apps & Yearly Cost (2026)";
 const description =
-  "Free calculator: see what Shopify really costs your fashion or beauty brand each year (plan, apps and payment fees) and compare it with a one-off custom store.";
+  "Free Shopify fees and price calculator. Add your plan, apps and sales to see what Shopify really costs per month and per year, then compare it with a one-off custom store.";
+
+// Answers the questions people search ("shopify fees calculator", "shopify plan calculator")
+const calcFaqs = [
+  {
+    question: "How much does Shopify cost per month?",
+    answer:
+      "Shopify's plans are $39 (Basic), $105 (Grow) and $399 (Advanced) a month, or $29, $79 and $299 a month when paid yearly. Most stores also pay monthly for apps, so the real bill is usually higher than the plan price.",
+  },
+  {
+    question: "What fees does Shopify charge on each sale?",
+    answer:
+      "If you use your own payment provider (such as Paystack, Flutterwave or Stripe) instead of Shopify Payments, Shopify adds a fee on every sale: 2% on Basic, 1% on Grow and 0.6% on Advanced. That's on top of the card processing fee from your provider.",
+  },
+  {
+    question: "Which Shopify plan should I choose?",
+    answer:
+      "Basic suits most new stores. Grow starts to make sense when your sales are high enough that the lower transaction fee saves more than the higher plan price. Put your monthly sales into the calculator to see which plan costs you less.",
+  },
+  {
+    question: "Is a custom store cheaper than Shopify?",
+    answer:
+      "Over a few years it often is. A custom store is a one-off payment plus about $20 a month for hosting, with no plan, no app subscriptions and no extra fee per sale. The calculator shows the 3-year total for both, so you can see when the custom store pays for itself.",
+  },
+];
 
 useSeoMeta({
   title,
@@ -27,6 +51,14 @@ useSchemaOrg([
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@id": `${siteUrl}/#organization` },
     description,
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: calcFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   },
 ]);
 
@@ -113,7 +145,7 @@ const hint = "text-xs text-gray-500 font-sans mt-1";
   <div class="bg-[#fafaf9] pt-36 pb-24">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
       <header class="max-w-3xl mb-16">
-        <p class="text-xs uppercase tracking-[0.4em] text-[#8a6d12] mb-4 font-sans">Free tool</p>
+        <p class="text-xs uppercase tracking-[0.4em] text-[#8a6d12] mb-4 font-sans">Free Shopify fees calculator</p>
         <h1 class="text-5xl md:text-7xl tracking-tight mb-6 font-serif font-light leading-[1.05]">
           What does Shopify <span class="italic" style="font-weight: 400">really</span> cost you?
         </h1>
@@ -297,6 +329,20 @@ const hint = "text-xs text-gray-500 font-sans mt-1";
         <p>
           Want to read more first? <NuxtLink to="/blog/shopify-vs-custom-store" class="underline underline-offset-4 text-black">Shopify vs a custom store for small fashion brands</NuxtLink>.
         </p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="max-w-3xl mt-20 font-sans" aria-labelledby="calc-faq">
+        <h2 id="calc-faq" class="text-3xl text-black font-serif font-light mb-6">Shopify fees: common questions</h2>
+        <div class="divide-y divide-gray-200 border-y border-gray-200">
+          <details v-for="f in calcFaqs" :key="f.question" class="group py-5">
+            <summary class="flex justify-between items-center gap-4 cursor-pointer list-none text-base text-black">
+              <h3 class="font-normal">{{ f.question }}</h3>
+              <span class="text-xl text-gray-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed font-light">{{ f.answer }}</p>
+          </details>
+        </div>
       </section>
     </div>
   </div>

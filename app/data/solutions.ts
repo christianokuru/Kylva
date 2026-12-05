@@ -82,9 +82,9 @@ export const solutions: Solution[] = [
   {
     slug: "fashion-ecommerce-website",
     label: "Fashion brand stores",
-    metaTitle: "E-Commerce Websites for Fashion & Clothing Brands",
+    metaTitle: "Fashion E-Commerce Website Design for Clothing Brands",
     metaDescription:
-      "Custom online stores for fashion and clothing brands: sizes, colours, lookbooks, fast mobile shopping and easy checkout. One-off price, no monthly platform fees.",
+      "Fashion e-commerce websites built for how your customers shop: size guides, colour swatches, lookbooks and checkout in a few taps on mobile. One-off price from $500, no monthly fees.",
     eyebrow: "For fashion & clothing brands",
     title: "Online stores for",
     titleItalic: "fashion brands",
@@ -135,9 +135,9 @@ export const solutions: Solution[] = [
   {
     slug: "skincare-beauty-ecommerce-website",
     label: "Skincare & beauty stores",
-    metaTitle: "E-Commerce Websites for Skincare & Beauty Brands",
+    metaTitle: "Skincare E-Commerce Website: Your Own Platform, No Fees",
     metaDescription:
-      "Custom online stores for skincare, beauty and cosmetics brands: skin quizzes, routines, bundles, subscriptions and mobile-first checkout. No monthly platform fees.",
+      "Looking for a skincare e-commerce platform? Get a custom store you own instead: skin quizzes, routines, bundles and subscriptions, with no monthly platform fees. From $500.",
     eyebrow: "For skincare & beauty brands",
     title: "Online stores for",
     titleItalic: "skincare & beauty",
@@ -188,9 +188,9 @@ export const solutions: Solution[] = [
   {
     slug: "ecommerce-website-nigeria",
     label: "Stores for Nigerian brands",
-    metaTitle: "E-Commerce Website Design in Nigeria for Fashion & Beauty Brands",
+    metaTitle: "E-Commerce Website Design in Nigeria | Lagos Studio",
     metaDescription:
-      "Custom online stores for Nigerian fashion and beauty brands: Paystack and Flutterwave, naira and dollar prices, fast on mobile data, delivery zones. From $500.",
+      "Lagos-based studio building online stores for Nigerian brands. Paystack, Flutterwave, bank transfer and USSD, naira and dollar prices, delivery zones, fast on mobile data. From $500.",
     eyebrow: "For Nigerian brands",
     title: "Online stores built for",
     titleItalic: "Nigerian brands",

@@ -8,12 +8,14 @@ import Faq from "@/components/custom/Home/Faq.vue";
 import { faqs } from "~/data/faqs";
 import Contact from "@/components/custom/Home/Contact.vue";
 
-const homeTitle = "Custom Online Stores for Fashion & Beauty Brands";
+const homeTitle = "Custom Fashion & Beauty Stores";
 const homeDescription =
   "Kylva builds fast, mobile-first online stores for fashion and beauty brands. No templates, no monthly platform fees, and you own the code. From $500.";
 
 useSeoMeta({
-  title: homeTitle,
+  // Brand first, so "Kylva" searches match the page title exactly
+  title: `Kylva E-commerce Studio | ${homeTitle}`,
+  titleTemplate: "%s",
   description: homeDescription,
   ogTitle: `Kylva - ${homeTitle}`,
   ogDescription: homeDescription,
