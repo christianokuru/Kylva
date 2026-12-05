@@ -145,14 +145,15 @@ const hint = "text-xs text-gray-500 font-sans mt-1";
   <div class="bg-[#fafaf9] pt-36 pb-24">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
       <header class="max-w-3xl mb-16">
-        <p class="text-xs uppercase tracking-[0.4em] text-[#8a6d12] mb-4 font-sans">Free Shopify fees calculator</p>
+        <p class="text-xs uppercase tracking-[0.4em] text-[#8a6d12] mb-4 font-sans">Free tool</p>
         <h1 class="text-5xl md:text-7xl tracking-tight mb-6 font-serif font-light leading-[1.05]">
+          <span class="block text-2xl md:text-3xl tracking-normal mb-4 text-[#8a6d12]">Shopify Fees Calculator</span>
           What does Shopify <span class="italic" style="font-weight: 400">really</span> cost you?
         </h1>
         <p class="text-base md:text-lg text-gray-600 leading-relaxed font-sans font-light">
-          Shopify's plan is only part of the bill. Apps and extra payment fees add
-          up every month, for as long as your store is open. Put in your numbers
-          and compare it with a store you pay for once.
+          Shopify's plan price is only part of the bill. Apps and extra payment fees add
+          up every month, for as long as your store is open. Pick your Shopify plan, put in
+          your numbers and compare the full price with a store you pay for once.
         </p>
       </header>
 

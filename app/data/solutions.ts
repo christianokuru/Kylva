@@ -139,10 +139,10 @@ export const solutions: Solution[] = [
     metaDescription:
       "Looking for a skincare e-commerce platform? Get a custom store you own instead: skin quizzes, routines, bundles and subscriptions, with no monthly platform fees. From $500.",
     eyebrow: "For skincare & beauty brands",
-    title: "Online stores for",
-    titleItalic: "skincare & beauty",
+    title: "A skincare e-commerce platform you",
+    titleItalic: "own",
     intro:
-      "Beauty shoppers don't just buy a product, they buy a result. They want to know which serum suits their skin and what goes with it. Kylva builds beauty stores that guide them: by skin concern, with quizzes and routines, and with bundles that raise every order.",
+      "Beauty shoppers don't just buy a product, they buy a result. They want to know which serum suits their skin and what goes with it. Instead of renting a skincare e-commerce platform every month, Kylva builds you your own store that guides them: by skin concern, with quizzes and routines, and with bundles that raise every order.",
     problemsTitle: "Why beauty shoppers leave without buying",
     problems: [
       {

@@ -14,6 +14,7 @@ defineProps({
     width="480"
     height="154"
     :class="size === 'lg' ? 'h-14 w-auto' : 'h-10 md:h-11 w-auto'"
-    decoding="async"
+    :fetchpriority="size === 'lg' ? 'low' : 'high'"
+    :loading="size === 'lg' ? 'lazy' : 'eager'"
   />
 </template>

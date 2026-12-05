@@ -73,6 +73,22 @@ export default defineNuxtConfig({
     },
     client: { installPrompt: false },
   },
+  // Fonts are self-hosted by @nuxt/fonts (no request to Google)
+  fonts: {
+    // Latin only: the site is in English, so skip Cyrillic/Vietnamese etc.
+    defaults: { subsets: ["latin"] },
+    families: [
+      { name: "Inter", provider: "google", weights: [300, 400, 500, 600] },
+      {
+        name: "Cormorant Garamond",
+        provider: "google",
+        weights: [300, 400, 500, 600, 700],
+        styles: ["normal", "italic"],
+      },
+    ],
+  },
+  // Serve pre-compressed (gzip/brotli) static files
+  nitro: { compressPublicAssets: true },
   css: ["./app/assets/css/main.css"],
   vite: {
     plugins: [tailwindcss()],
@@ -106,11 +122,12 @@ export default defineNuxtConfig({
         { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
         { rel: "icon", type: "image/png", href: "/icons/favicon-48.png" },
         { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        // Navbar logo is the largest element on mobile: fetch it first
         {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossorigin: "anonymous",
+          rel: "preload",
+          as: "image",
+          href: "/kylva-wordmark.webp",
+          fetchpriority: "high",
         },
       ],
       meta: [
