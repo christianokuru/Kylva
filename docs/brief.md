@@ -89,7 +89,7 @@ useSeoMeta({
   description: 'Crafting exceptional e-commerce experiences exclusively for luxury fashion and beauty brands.',
   ogTitle: 'Kylva - Luxury E-Commerce Web Development Agency',
   ogDescription: 'Crafting exceptional e-commerce experiences exclusively for luxury fashion and beauty brands.',
-  ogImage: '/logo.svg',
+  ogImage: 'https://kylva.com/og-image.png',
   twitterCard: 'summary_large_image',
 })
 </script>
@@ -940,11 +940,11 @@ useSeoMeta({
   description: 'Your message has been received. We\'ll be in touch soon to discuss your project.',
   ogTitle: 'Thank You | Kylva',
   ogDescription: 'Your message has been received. We\'ll be in touch soon.',
-  ogImage: 'https://kylva.com/logo.svg',
+  ogImage: 'https://kylva.com/og-image.png',
   ogUrl: 'https://kylva.com/thank-you',
   twitterTitle: 'Thank You | Kylva',
   twitterDescription: 'Your message has been received. We\'ll be in touch soon.',
-  twitterImage: 'https://kylva.com/logo.svg',
+  twitterImage: 'https://kylva.com/og-image.png',
 })
 
 useHead({
