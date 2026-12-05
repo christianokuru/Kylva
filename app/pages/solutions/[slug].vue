@@ -1,5 +1,6 @@
 <script setup>
 import { getSolution, solutions } from "~/data/solutions";
+import { articles } from "~/data/articles";
 
 definePageMeta({ lightNav: true });
 
@@ -12,6 +13,7 @@ if (!page) {
 const { getProjectBySlug } = useProjects();
 const project = getProjectBySlug(page.project);
 const others = solutions.filter((s) => s.slug !== page.slug);
+const guides = articles.filter((a) => a.related?.includes(page.slug)).slice(0, 3);
 
 const { goToSection } = useSectionNav();
 const { whatsappUrl, track } = useContact();
@@ -182,6 +184,22 @@ const quote = (where) => {
             <p class="mt-3 text-sm text-gray-600 leading-relaxed font-sans font-light">{{ f.answer }}</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- Helpful guides -->
+    <section v-if="guides.length" class="py-20 px-6 lg:px-12">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-4xl md:text-5xl tracking-tight mb-10 font-serif font-light">Helpful <span class="italic" style="font-weight: 400">guides</span></h2>
+        <ul class="grid md:grid-cols-3 gap-6">
+          <li v-for="g in guides" :key="g.slug">
+            <NuxtLink :to="`/blog/${g.slug}`" class="group block h-full p-6 border border-gray-200 hover:border-black transition-colors">
+              <p class="text-xs uppercase tracking-[0.3em] text-[#8a6d12] mb-3 font-sans">{{ g.tag }} · {{ g.readMinutes }} min</p>
+              <h3 class="text-xl font-serif leading-snug mb-3 group-hover:text-[#8a6d12] transition-colors">{{ g.title }}</h3>
+              <p class="text-sm text-gray-600 font-sans font-light leading-relaxed">{{ g.description }}</p>
+            </NuxtLink>
+          </li>
+        </ul>
       </div>
     </section>
 

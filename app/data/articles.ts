@@ -15,10 +15,279 @@ export interface Article {
   published: string; // YYYY-MM-DD
   readMinutes: number;
   tag: string;
+  // Solution pages (by slug) that list this guide under "Helpful guides"
+  related?: string[];
   blocks: Block[];
 }
 
 export const articles: Article[] = [
+  {
+    slug: "ecommerce-website-cost-in-nigeria",
+    title: "How much does an e-commerce website cost in Nigeria?",
+    description:
+      "What Nigerian fashion and beauty brands really pay for an online store in 2026: build price, monthly running costs, payment fees, and how to compare quotes.",
+    published: "2026-12-05",
+    readMinutes: 7,
+    tag: "Pricing",
+    related: ["ecommerce-website-nigeria", "fashion-ecommerce-website", "skincare-beauty-ecommerce-website"],
+    blocks: [
+      {
+        type: "p",
+        text: "Ask five web designers in Lagos what an e-commerce website costs and you'll get five very different answers. Some quotes look cheap until the monthly bills arrive. Others look expensive but include everything. This guide breaks down what you actually pay for, so you can compare quotes properly and avoid surprises.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "For a Nigerian fashion or beauty brand, a properly built e-commerce website usually costs a few hundred to a few thousand dollars to build, plus a small monthly amount for hosting. At Kylva, our packages start at $500 (Launch), $1,200 (Growth) and from $2,500 (Flagship), paid once. Hosting, domain and email then cost around $10–$30 a month.",
+      },
+      {
+        type: "tip",
+        text: "Quotes in naira change with the exchange rate. Many studios, including Kylva, quote in dollars so the price doesn't move while your site is being built. Ask what currency your quote is in, and whether it can change.",
+      },
+      { type: "h2", text: "What changes the build price" },
+      {
+        type: "ul",
+        items: [
+          "How many products you sell, and whether they have sizes, colours and stock for each option.",
+          "Payments: Paystack or Flutterwave for naira, plus card payments for customers abroad.",
+          "Delivery: fixed prices for Lagos, Abuja and other states, or prices worked out at checkout.",
+          "Customer accounts, wishlists, order history and reorder buttons.",
+          "Extra features like lookbooks, skin quizzes, bundles and discount codes.",
+          "Moving your products from Instagram, WhatsApp or another platform.",
+        ],
+      },
+      { type: "h2", text: "The costs that come every month" },
+      {
+        type: "p",
+        text: "This is where many brands get caught out. On platforms like Shopify you pay a monthly plan, monthly apps and, in Nigeria, an extra fee on every sale because Shopify Payments isn't available here. With a custom website you pay only for hosting, your domain and email.",
+      },
+      {
+        type: "p",
+        text: "Whichever option you choose, your payment provider (Paystack or Flutterwave) takes a small fee on each payment. That fee is the same on any website, so leave it out when comparing quotes.",
+      },
+      {
+        type: "cta",
+        text: "Already on Shopify, or thinking about it? See what it really costs you each year.",
+        to: "/shopify-cost-calculator",
+        label: "Try the Shopify cost calculator",
+      },
+      { type: "h2", text: "Cheap quotes: what to check" },
+      {
+        type: "p",
+        text: "A very low quote is often a theme with your logo dropped in. That can work for a start, but check these before you pay:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Will you own the website and the code, or does it stay on the designer's account?",
+          "Is it fast on mobile data? Most Nigerian shoppers browse on their phones, often on a weak connection.",
+          "Can you add products, change prices and see orders yourself, without calling the designer?",
+          "Are Paystack or Flutterwave, delivery fees and order emails included, or extra?",
+          "What happens if something breaks after launch? Is support included?",
+        ],
+      },
+      { type: "h2", text: "How to get an accurate quote" },
+      {
+        type: "p",
+        text: "Before you ask for prices, write down how many products you sell, how customers pay today, where you deliver and two or three websites you like. A good studio will turn that into a fixed price, so you know the full cost before work starts.",
+      },
+      {
+        type: "cta",
+        text: "Tell us about your brand and get a fixed price within a day.",
+        to: "/solutions/ecommerce-website-nigeria",
+        label: "E-commerce websites for Nigerian brands",
+      },
+    ],
+  },
+  {
+    slug: "paystack-vs-flutterwave-for-online-stores",
+    title: "Paystack vs Flutterwave: which is better for your online store?",
+    description:
+      "A plain comparison of Paystack and Flutterwave for Nigerian fashion and beauty brands: fees, payment methods, selling abroad, and which to choose.",
+    published: "2026-12-05",
+    readMinutes: 6,
+    tag: "Payments",
+    related: ["ecommerce-website-nigeria", "shopify-alternative"],
+    blocks: [
+      {
+        type: "p",
+        text: "Paystack and Flutterwave are the two payment providers most Nigerian online stores use. Both are trusted by shoppers, both take cards, bank transfers and USSD, and both pay you into a Nigerian bank account. So which should you pick? Here's what actually matters for a fashion or beauty brand.",
+      },
+      { type: "h2", text: "Fees" },
+      {
+        type: "p",
+        text: "At the time of writing, Paystack charges 1.5% + ₦100 on local payments (the ₦100 is waived on payments under ₦2,500, and the fee is capped at ₦2,000), and 3.9% + ₦100 on international cards. Flutterwave charges about 2% on local payments and a higher rate on international cards.",
+      },
+      {
+        type: "tip",
+        text: "Fees change, and VAT is added on top. Always check the latest rates on paystack.com/pricing and flutterwave.com/ng/pricing before you decide.",
+      },
+      {
+        type: "p",
+        text: "For most small brands the difference is small. On a ₦30,000 order, a fraction of a percent is a few hundred naira. Pick on how well each one works for your customers, not only on the fee.",
+      },
+      { type: "h2", text: "Payment methods" },
+      {
+        type: "p",
+        text: "Both support the ways Nigerian customers like to pay: debit cards, bank transfer, USSD and bank apps. Both show a checkout page your customers will recognise, which builds trust at the moment they pay.",
+      },
+      { type: "h2", text: "Selling to customers abroad" },
+      {
+        type: "p",
+        text: "If many of your customers are in the UK, US or Canada, look closely at international cards. Both providers accept them, but fees are higher and approval rules differ. Flutterwave has long focused on cross-border payments across Africa. Some brands use both: one for naira and one for international orders.",
+      },
+      { type: "h2", text: "Which should you choose?" },
+      {
+        type: "ul",
+        items: [
+          "Mostly Nigerian customers: Paystack is a simple, popular choice with a clear fee cap.",
+          "Lots of orders from other African countries: Flutterwave is worth a close look.",
+          "Customers at home and abroad: you can use both, and let your store pick the right one for each currency.",
+        ],
+      },
+      {
+        type: "p",
+        text: "One more thing: on Shopify you can't use Shopify Payments in Nigeria, so Shopify adds its own extra fee on top of Paystack or Flutterwave. On a custom store you connect them directly, with no extra platform cut.",
+      },
+      {
+        type: "cta",
+        text: "We set up Paystack, Flutterwave or both, with naira and dollar prices.",
+        to: "/solutions/ecommerce-website-nigeria",
+        label: "See stores for Nigerian brands",
+      },
+    ],
+  },
+  {
+    slug: "how-to-sell-fashion-online-in-nigeria",
+    title: "How to sell fashion online in Nigeria: a step-by-step guide",
+    description:
+      "How Nigerian fashion and clothing brands can move from Instagram DMs to a proper online store: products, photos, payments, delivery and getting your first orders.",
+    published: "2026-12-05",
+    readMinutes: 7,
+    tag: "Growth",
+    related: ["fashion-ecommerce-website", "ecommerce-website-nigeria"],
+    blocks: [
+      {
+        type: "p",
+        text: "Most Nigerian fashion brands start on Instagram and WhatsApp. It works, until it doesn't: you're answering the same questions all day, losing track of orders, and customers drop off while waiting for a reply. This guide shows how to set up selling online properly, one step at a time.",
+      },
+      { type: "h2", text: "1. Get your products ready" },
+      {
+        type: "ul",
+        items: [
+          "Clear photos on a plain background, plus at least one photo of the piece being worn.",
+          "Sizes for every item, with a simple size guide in centimetres and UK/US sizes.",
+          "Colours and fabric, and how the piece fits: true to size, loose or slim.",
+          "A price that already includes your costs, payment fees and packaging.",
+        ],
+      },
+      { type: "h2", text: "2. Choose where to sell" },
+      {
+        type: "p",
+        text: "You have three main options: keep selling through social media, use a platform like Shopify, or get your own custom website. Social media is free but hard to scale. Shopify is quick to start but costs more every month as you grow. A custom website costs more upfront but you own it and pay no platform fees.",
+      },
+      {
+        type: "cta",
+        text: "Not sure which is right for you?",
+        to: "/blog/shopify-vs-custom-store",
+        label: "Read: Shopify vs a custom store",
+      },
+      { type: "h2", text: "3. Make paying easy" },
+      {
+        type: "p",
+        text: "Nigerian shoppers pay by card, bank transfer and USSD, so your checkout should offer all three through Paystack or Flutterwave. If you have customers abroad, show prices in dollars or pounds too, so they know exactly what they're paying.",
+      },
+      { type: "h2", text: "4. Sort out delivery" },
+      {
+        type: "p",
+        text: "Unclear delivery fees are one of the main reasons people abandon a cart. Set fixed prices for Lagos, other major cities and the rest of the country, show them before checkout, and tell customers how long delivery takes. Work with a reliable logistics partner and send a tracking update when the order leaves.",
+      },
+      { type: "h2", text: "5. Build for mobile first" },
+      {
+        type: "p",
+        text: "Almost all your customers will shop on their phones, often on mobile data. Your store should load fast, show big clear photos, make size selection easy and let people pay in a few taps. Test it on a cheap Android phone, not just your own.",
+      },
+      { type: "h2", text: "6. Bring your followers over" },
+      {
+        type: "ul",
+        items: [
+          "Put your store link in your Instagram and TikTok bio, and link products in your posts.",
+          "Reply to DMs with a direct product link instead of a price.",
+          "Launch new drops on the website first, with a countdown on social media.",
+          "Collect emails and WhatsApp numbers at checkout so you can tell customers about the next drop.",
+        ],
+      },
+      {
+        type: "cta",
+        text: "We build fashion stores around how your customers really shop.",
+        to: "/solutions/fashion-ecommerce-website",
+        label: "See fashion e-commerce websites",
+      },
+    ],
+  },
+  {
+    slug: "instagram-vs-website-for-selling",
+    title: "Selling on Instagram vs your own website: which is better?",
+    description:
+      "Should your fashion or beauty brand keep selling through Instagram DMs or get a website? The real pros and cons, and when it's time to switch.",
+    published: "2026-12-05",
+    readMinutes: 5,
+    tag: "Growth",
+    related: ["fashion-ecommerce-website", "skincare-beauty-ecommerce-website", "ecommerce-website-nigeria"],
+    blocks: [
+      {
+        type: "p",
+        text: "Instagram is where many fashion and beauty brands find their first customers. It's free, it's where people already are, and it's great for showing off your products. But selling through DMs has limits. Here's an honest look at both, and how to know when it's time for a website.",
+      },
+      { type: "h2", text: "What Instagram does well" },
+      {
+        type: "ul",
+        items: [
+          "It's free to start and easy to post.",
+          "Customers discover you through Reels, Explore and shares.",
+          "Photos and videos show your products at their best.",
+          "You can build a real relationship with your followers.",
+        ],
+      },
+      { type: "h2", text: "Where selling through DMs breaks down" },
+      {
+        type: "ul",
+        items: [
+          "You answer \"how much?\" and \"is it available in my size?\" over and over.",
+          "Customers wait for a reply, lose interest and buy elsewhere.",
+          "Payments by transfer need checking by hand, and mistakes happen.",
+          "There's no proper record of orders, stock or customers.",
+          "You don't own your account. If it's hacked, restricted or the algorithm changes, your sales stop.",
+        ],
+      },
+      { type: "h2", text: "What a website adds" },
+      {
+        type: "p",
+        text: "A website takes orders while you sleep. Customers see prices, sizes and delivery fees without asking, pay by card, transfer or USSD, and get a confirmation straight away. You get a list of every order and customer, and you can be found on Google, not only on Instagram.",
+      },
+      { type: "h2", text: "You don't have to choose" },
+      {
+        type: "p",
+        text: "The best setup uses both. Instagram brings people in, and your website turns them into customers. Put your store link in your bio, link products in your posts and stories, and reply to DMs with a direct link to the product.",
+      },
+      { type: "h2", text: "Signs it's time for a website" },
+      {
+        type: "ul",
+        items: [
+          "You spend more time answering DMs than making or sourcing products.",
+          "You're losing track of orders or payments.",
+          "You're getting orders from abroad and need dollar or pound prices.",
+          "You want to look more established to customers and stockists.",
+        ],
+      },
+      {
+        type: "cta",
+        text: "Ready to move beyond DMs? Get a price for your own store.",
+        to: "/blog/ecommerce-website-cost-in-nigeria",
+        label: "Read: what an e-commerce website costs",
+      },
+    ],
+  },
   {
     slug: "how-much-does-a-custom-online-store-cost",
     title: "How much does a custom online store cost in 2026?",
@@ -27,6 +296,7 @@ export const articles: Article[] = [
     published: "2026-11-26",
     readMinutes: 6,
     tag: "Pricing",
+    related: ["shopify-alternative", "fashion-ecommerce-website", "skincare-beauty-ecommerce-website"],
     blocks: [
       {
         type: "p",
@@ -112,6 +382,7 @@ export const articles: Article[] = [
     published: "2026-11-26",
     readMinutes: 5,
     tag: "Comparison",
+    related: ["shopify-alternative", "fashion-ecommerce-website"],
     blocks: [
       {
         type: "p",
@@ -189,6 +460,7 @@ export const articles: Article[] = [
     published: "2026-11-26",
     readMinutes: 5,
     tag: "Payments",
+    related: ["ecommerce-website-nigeria"],
     blocks: [
       {
         type: "p",
