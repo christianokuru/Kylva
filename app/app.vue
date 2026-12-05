@@ -1,6 +1,7 @@
 <script setup>
 import "vue-sonner/style.css";
 import { Toaster } from "@/components/ui/sonner";
+import { brandProfiles, founderLinkedIn, googleBusiness } from "~/data/social";
 
 /* ---------------------
    Global SEO defaults
@@ -41,13 +42,22 @@ useSchemaOrg([
     "@type": "Organization",
     "@id": "https://kylva.com/#organization",
     name: "Kylva",
+    alternateName: ["Kylva E-commerce Studio", "Kylva Studio"],
     url: "https://kylva.com",
+    // Google needs a raster logo (PNG/JPG/WebP), not SVG
     logo: {
       "@type": "ImageObject",
-      url: "https://kylva.com/logo.svg",
+      url: "https://kylva.com/kylva-logo.png",
+      width: 784,
+      height: 311,
     },
+    sameAs: brandProfiles,
     email: contactEmail,
-    founder: { "@type": "Person", name: "Christian Okuru" },
+    founder: {
+      "@type": "Person",
+      name: "Christian Okuru",
+      sameAs: [founderLinkedIn],
+    },
     description:
       "E-commerce studio building custom online stores for fashion and beauty brands, with no monthly platform fees.",
     areaServed: "Worldwide",
@@ -73,7 +83,11 @@ useSchemaOrg([
     "@id": "https://kylva.com/#localbusiness",
     name: "Kylva",
     image: "https://kylva.com/og-image.png",
+    logo: "https://kylva.com/kylva-logo.png",
     url: "https://kylva.com",
+    hasMap: googleBusiness.maps,
+    sameAs: brandProfiles,
+    parentOrganization: { "@id": "https://kylva.com/#organization" },
     email: contactEmail,
     priceRange: "$500 - $2,500+",
     description:

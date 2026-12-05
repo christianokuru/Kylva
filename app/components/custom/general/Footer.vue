@@ -8,6 +8,7 @@ const projects = getAllProjects();
 
 const { email, whatsappUrl } = useContact();
 import { solutions } from "~/data/solutions";
+import { socials, googleBusiness } from "~/data/social";
 const sections = ["services", "about", "work", "process", "faq", "contact"];
 </script>
 
@@ -23,6 +24,21 @@ const sections = ["services", "about", "work", "process", "faq", "contact"];
             Custom online stores for fashion and beauty brands. No templates, no
             monthly platform fees.
           </p>
+          <ul class="flex flex-wrap gap-1 mt-6" aria-label="Kylva on social media">
+            <li v-for="s in socials" :key="s.name">
+              <a
+                :href="s.url"
+                target="_blank"
+                rel="noopener me"
+                :aria-label="`Kylva on ${s.name}`"
+                class="flex items-center justify-center size-11 rounded-full text-gray-400 hover:text-[#D4AF37] transition-colors"
+              >
+                <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+                  <path :d="s.path" />
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
 
         <nav aria-label="Footer">
@@ -121,6 +137,24 @@ const sections = ["services", "about", "work", "process", "faq", "contact"];
                 rel="noopener"
                 class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm font-sans font-light"
                 >WhatsApp</a
+              >
+            </li>
+            <li>
+              <a
+                :href="googleBusiness.review"
+                target="_blank"
+                rel="noopener"
+                class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm font-sans font-light"
+                >Review us on Google</a
+              >
+            </li>
+            <li>
+              <a
+                :href="googleBusiness.maps"
+                target="_blank"
+                rel="noopener"
+                class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm font-sans font-light"
+                >Find us on Google Maps</a
               >
             </li>
             <li v-if="email">
