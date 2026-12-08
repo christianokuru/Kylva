@@ -19,11 +19,13 @@ const nextProject = getNextProject(project.slug);
 const siteUrl = "https://kylva.com";
 const pageUrl = `${siteUrl}/projects/${project.slug}`;
 const ogImage = `${siteUrl}${project.ogImage}`;
-const pageTitle = `${project.title}: ${project.category} Case Study`;
+const pageTitle =
+  project.seoTitle || `${project.title}: ${project.category} Case Study`;
 
 useSeoMeta({
   title: pageTitle,
   description: project.metaDescription,
+  keywords: project.keywords?.join(", "),
   ogTitle: `${pageTitle} | Kylva`,
   ogDescription: project.metaDescription,
   ogType: "article",
@@ -76,7 +78,7 @@ useSchemaOrg([
     image: [project.cover, ...project.gallery].map(
       (image) => `${siteUrl}${image.src}`,
     ),
-    keywords: [project.category, ...project.tech].join(", "),
+    keywords: [project.category, ...(project.keywords || []), ...project.tech].join(", "),
     creator: { "@id": `${siteUrl}/#organization` },
   },
   {

@@ -4,8 +4,9 @@ import { projects, getProjectBySlug } from "~/data/projects";
 export type { Project, ProjectImage } from "~/data/projects";
 
 export const useProjects = () => {
-  const getFeaturedProjects = () =>
-    projects.filter((project) => project.featured);
+  // Home page shows the first few featured projects; /projects shows them all
+  const getFeaturedProjects = (limit = 4) =>
+    projects.filter((project) => project.featured).slice(0, limit);
 
   const getAllProjects = () => projects;
 
