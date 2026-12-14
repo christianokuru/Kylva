@@ -78,7 +78,8 @@ useSchemaOrg([
             <div
               class="relative aspect-16/10 overflow-hidden mb-8 bg-gray-900 border border-white/10"
             >
-              <img
+              <NuxtImg
+                sizes="xs:100vw sm:100vw md:50vw lg:50vw xl:600px"
                 :src="project.cover.src"
                 :alt="project.cover.alt"
                 :width="project.cover.width"

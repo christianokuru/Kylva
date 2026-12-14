@@ -142,7 +142,7 @@ const quote = (where) => {
     <section v-if="project" class="py-20 px-6 lg:px-12">
       <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-10 items-center">
         <NuxtLink :to="`/projects/${project.slug}`" class="md:col-span-7 block overflow-hidden border border-gray-200 bg-white group">
-          <img :src="project.cover.src" :alt="project.cover.alt" :width="project.cover.width" :height="project.cover.height" loading="lazy" decoding="async" class="w-full transition-transform duration-700 group-hover:scale-105" />
+          <NuxtImg sizes="xs:100vw sm:100vw md:60vw lg:60vw xl:700px" :src="project.cover.src" :alt="project.cover.alt" :width="project.cover.width" :height="project.cover.height" loading="lazy" decoding="async" class="w-full transition-transform duration-700 group-hover:scale-105" />
         </NuxtLink>
         <div class="md:col-span-5">
           <p class="text-xs uppercase tracking-[0.3em] text-[#8a6d12] mb-3 font-sans">Example · Concept store</p>

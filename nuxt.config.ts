@@ -9,7 +9,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     "@nuxt/fonts",
-    "@nuxt/icon",
     "@nuxt/image",
     "@nuxtjs/color-mode",
 
@@ -87,8 +86,28 @@ export default defineNuxtConfig({
       },
     ],
   },
+  // Images: <NuxtImg> everywhere. On Vercel this uses Vercel's image optimizer
+  // (resized per screen, served as AVIF/WebP when the browser supports it); locally it uses IPX.
+  // The Vercel optimizer only resizes to these widths, so they cover 1x and 2x screens.
+  image: {
+    quality: 75,
+    screens: {
+      xs: 320,
+      sm: 640,
+      md: 768,
+      lg: 1024,
+      xl: 1280,
+      "2xl": 1536,
+      "3xl": 1920,
+      "4xl": 2560,
+    },
+  },
   // Serve pre-compressed (gzip/brotli) static files
-  nitro: { compressPublicAssets: true },
+  nitro: {
+    compressPublicAssets: true,
+    // Keep optimized images cached for 30 days (fewer Vercel image transformations)
+    vercel: { config: { images: { minimumCacheTTL: 60 * 60 * 24 * 30 } } },
+  },
   css: ["./app/assets/css/main.css"],
   vite: {
     plugins: [tailwindcss()],
@@ -122,13 +141,6 @@ export default defineNuxtConfig({
         { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
         { rel: "icon", type: "image/png", href: "/icons/favicon-48.png" },
         { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
-        // Navbar logo is the largest element on mobile: fetch it first
-        {
-          rel: "preload",
-          as: "image",
-          href: "/kylva-wordmark.webp",
-          fetchpriority: "high",
-        },
       ],
       meta: [
         { name: "theme-color", content: "#D4AF37" },
@@ -191,7 +203,6 @@ export default defineNuxtConfig({
     resendApiKey: process.env.RESEND_API_KEY,
     fromEmail: process.env.FROM_EMAIL,
     contactReceiverEmail: process.env.CONTACT_RECEIVER_EMAIL,
-    // mongodbUri: process.env.MONGODB_URI,
 
     // Public keys (exposed to client-side)
     public: {

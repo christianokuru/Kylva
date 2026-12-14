@@ -89,7 +89,8 @@ const promises = [
                 i % 2 === 1 ? 'translate-y-6' : '',
               ]"
             >
-              <img
+              <NuxtImg
+                sizes="xs:50vw sm:50vw md:25vw lg:25vw xl:300px"
                 :src="project.cover.src"
                 :alt="project.cover.alt"
                 :width="project.cover.width"

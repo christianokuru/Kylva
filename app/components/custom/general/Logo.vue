@@ -8,7 +8,8 @@ defineProps({
 </script>
 
 <template>
-  <img
+  <NuxtImg
+    sizes="176px"
     src="/kylva-wordmark.webp"
     alt="Kylva"
     width="480"
@@ -16,5 +17,6 @@ defineProps({
     :class="size === 'lg' ? 'h-14 w-auto' : 'h-10 md:h-11 w-auto'"
     :fetchpriority="size === 'lg' ? 'low' : 'high'"
     :loading="size === 'lg' ? 'lazy' : 'eager'"
+    :preload="size === 'lg' ? false : { fetchPriority: 'high' }"
   />
 </template>

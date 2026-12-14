@@ -43,7 +43,8 @@ const projects = getFeaturedProjects();
             <div
               class="relative aspect-16/10 overflow-hidden mb-8 border border-white/10 bg-gray-900"
             >
-              <img
+              <NuxtImg
+                sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:1280px"
                 :src="project.cover.src"
                 :alt="project.cover.alt"
                 :width="project.cover.width"

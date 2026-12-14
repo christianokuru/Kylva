@@ -10,6 +10,12 @@ const props = defineProps({
   still: { type: Boolean, default: false },
 });
 
+// Portrait still image for phones, resized and compressed like every <NuxtImg>
+const mobileHero = useImage().getSizes("/images/hero-ring-mobile.webp", {
+  sizes: "xs:100vw sm:100vw",
+  modifiers: { width: 780, height: 1500, quality: 75 },
+});
+
 const container = ref(null);
 const canvasHost = ref(null);
 const useStillImage = ref(false);
@@ -247,11 +253,13 @@ async function initScene() {
     <picture v-if="useStillImage">
       <source
         media="(orientation: portrait)"
-        srcset="/images/hero-ring-mobile.webp"
+        :srcset="mobileHero.srcset"
+        :sizes="mobileHero.sizes"
         width="780"
         height="1500"
       />
-      <img
+      <NuxtImg
+        sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw 3xl:100vw"
         src="/images/hero-ring-desktop.webp"
         alt=""
         width="1600"

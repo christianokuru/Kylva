@@ -174,7 +174,8 @@ useSchemaOrg([
 
       <!-- Cover -->
       <figure class="mb-24 overflow-hidden border border-white/10 bg-gray-900">
-        <img
+        <NuxtImg
+          sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:1200px"
           :src="project.cover.src"
           :alt="project.cover.alt"
           :width="project.cover.width"
@@ -291,7 +292,8 @@ useSchemaOrg([
             :key="image.src"
             class="overflow-hidden border border-white/10 bg-gray-900"
           >
-            <img
+            <NuxtImg
+              sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:1200px"
               :src="image.src"
               :alt="image.alt"
               :width="image.width"
@@ -319,7 +321,8 @@ useSchemaOrg([
             </p>
           </div>
           <figure class="md:col-span-4 md:col-start-8 max-w-xs mx-auto w-full">
-            <img
+            <NuxtImg
+              sizes="320px"
               :src="project.mobile.src"
               :alt="project.mobile.alt"
               :width="project.mobile.width"
@@ -361,7 +364,8 @@ useSchemaOrg([
           <div
             class="md:col-span-7 overflow-hidden border border-white/10 bg-gray-900"
           >
-            <img
+            <NuxtImg
+              sizes="xs:100vw sm:100vw md:60vw lg:60vw xl:720px"
               :src="nextProject.cover.src"
               :alt="nextProject.cover.alt"
               :width="nextProject.cover.width"
