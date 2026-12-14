@@ -21,7 +21,7 @@ const contactSchema = z.object({
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
 
-  if (tooManyRequests(event, "contact")) {
+  if (await tooManyRequests(event, "contact")) {
     throw createError({ statusCode: 429, statusMessage: "Too many messages, please try again later" });
   }
 

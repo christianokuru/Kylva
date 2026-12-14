@@ -37,7 +37,7 @@ const schema = z.discriminatedUnion("source", [
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
 
-  if (tooManyRequests(event, "lead")) {
+  if (await tooManyRequests(event, "lead")) {
     throw createError({ statusCode: 429, statusMessage: "Too many requests, please try again later" });
   }
 
